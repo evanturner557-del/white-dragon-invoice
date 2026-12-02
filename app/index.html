@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://localreplyloop.goatcounter.com; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#F5F5F7">
+<title>Make an invoice · White Dragon Invoice</title>
+<meta name="description" content="Fill in a UK invoice, see it update as you type, and save it as a PDF. Free, no sign-up, nothing leaves your device.">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script src="../assets/analytics.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar no-print">
+  <a class="back" href="../"><img src="../assets/mark.svg" alt="" width="28" height="28">White Dragon Invoice</a>
+  <div class="actions"><button type="button" id="newInv" class="ghost">New invoice</button><button type="button" id="print" class="solid">Save as PDF</button></div>
+</header>
+<main class="layout">
+  <form class="editor no-print" id="editor" autocomplete="on" novalidate>
+    <h1>Invoice details</h1>
+    <fieldset><legend>You</legend>
+      <label>Business or trading name<input name="fromName" required></label>
+      <label>Address<textarea name="fromAddr" rows="3"></textarea></label>
+      <label>Email<input name="fromEmail" type="email"></label>
+      <label class="check"><input type="checkbox" name="vatReg"> I'm VAT registered</label>
+      <label class="vat-only">VAT number<input name="vatNo" placeholder="GB123456789"></label>
+      <label>Logo <span class="opt">(optional, stays on this device)</span><input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+      <button type="button" class="link" id="logoRemove" hidden>Remove logo</button>
+    </fieldset>
+    <fieldset><legend>Your client</legend>
+      <div class="row2"><label>Saved clients<select id="clientPick"><option value="">Choose a saved client</option></select></label><button type="button" class="ghost small" id="clientSave">Save client</button></div>
+      <label>Client name<input name="toName"></label>
+      <label>Client address<textarea name="toAddr" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Invoice</legend>
+      <div class="grid3">
+        <label>Invoice number<input name="number" value="0001"></label>
+        <label>Issue date<input name="issued" type="date"></label>
+        <label>Due date<input name="due" type="date"></label>
+      </div>
+      <label>Currency<select name="currency"><option value="GBP">£ Pound sterling</option><option value="EUR">€ Euro</option><option value="USD">$ US dollar</option></select></label>
+    </fieldset>
+    <fieldset><legend>Items</legend>
+      <div id="items"></div>
+      <button type="button" class="ghost small" id="addItem">Add item</button>
+    </fieldset>
+    <fieldset><legend>Payment</legend>
+      <label>Payment details <span class="opt">(for example bank name, sort code, account number)</span><textarea name="payment" rows="3"></textarea></label>
+      <label>Notes<textarea name="notes" rows="2" placeholder="Thank you for your business."></textarea></label>
+    </fieldset>
+    <p class="fine">Everything is saved in this browser only. Nothing is sent to us.</p>
+  </form>
+  <section class="preview" aria-label="Invoice preview">
+    <article class="sheet" id="sheet">
+      <header class="s-head">
+        <div><h2 class="s-title">Invoice</h2><dl class="s-meta"><dt>Number</dt><dd id="pNumber"></dd><dt>Issued</dt><dd id="pIssued"></dd><dt>Due</dt><dd id="pDue"></dd><dt class="vat-only">VAT no.</dt><dd class="vat-only" id="pVatNo"></dd></dl></div>
+        <img id="pLogo" alt="" hidden>
+      </header>
+      <div class="s-parties">
+        <div><h3>From</h3><p class="strong" id="pFromName"></p><p class="pre" id="pFromAddr"></p><p id="pFromEmail"></p></div>
+        <div><h3>Bill to</h3><p class="strong" id="pToName"></p><p class="pre" id="pToAddr"></p></div>
+      </div>
+      <p class="s-due" id="pTotalDue"></p>
+      <table class="s-items"><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num vat-only">VAT</th><th class="num">Amount</th></tr></thead><tbody id="pItems"></tbody></table>
+      <dl class="s-totals" id="pTotals"></dl>
+      <div class="s-foot"><div><h3>Payment</h3><p class="pre" id="pPayment"></p></div><p class="pre" id="pNotes"></p></div>
+    </article>
+  </section>
+</main>
+<div class="toast no-print" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

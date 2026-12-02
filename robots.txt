@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://evanturner557-del.github.io/white-dragon-invoice/sitemap.xml
